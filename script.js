@@ -1,6 +1,6 @@
 const $ = s => document.querySelector(s);
 const welcome=$("#welcome"),town=$("#town"),room=$("#room"),roomContent=$("#roomContent");
-const places=["garden","cafe","cinema","play","observatory","letters"];
+const places=["garden","toyshop","melody","play","observatory","letters"];
 const visited=new Set(JSON.parse(localStorage.getItem("ll-visited")||"[]"));
 let stars=Number(localStorage.getItem("ll-stars")||0),audioCtx=null,musicOn=false;
 function showScreen(target){[welcome,town,room].forEach(x=>x.classList.add("hidden"));target.classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});}
@@ -19,8 +19,8 @@ $("#backTown").addEventListener("click",()=>showScreen(town));
 $("#dayToggle").addEventListener("click",()=>{document.body.classList.toggle("night-mode");$("#dayToggle span").textContent=document.body.classList.contains("night-mode")?"day mode":"night mode";});
 const templates={
  garden:`<div class="room-emoji">🌷</div><h2>Flower Street</h2><p class="room-sub">A little garden, just for you.</p><p class="room-text">The flowers are still sleepy. Tap each one to give it a little water and watch the garden wake up.</p><div class="flower-pot"><button data-bloom="🌷">🌱</button><button data-bloom="🌼">🌱</button><button data-bloom="🌸">🌱</button><button data-bloom="🪻">🌱</button></div><div class="result-box" id="gardenResult">4 little flowers are waiting for you.</div>`,
- cafe:`<div class="room-emoji">🍰</div><h2>The Little Café</h2><p class="room-sub">A table for a pretty girl.</p><p class="room-text">Choose a treat from today's tiny menu. The baker will prepare it fresh!</p><div class="choice-row"><button class="choice-btn" data-treat="Strawberry shortcake 🍓">Strawberry cake</button><button class="choice-btn" data-treat="Vanilla macarons 🤍">Vanilla macarons</button><button class="choice-btn" data-treat="Cinnamon roll 🍥">Cinnamon roll</button><button class="choice-btn" data-treat="Peach tart 🍑">Peach tart</button></div><div class="result-box hidden" id="cafeResult"></div>`,
- cinema:`<div class="room-emoji">🎞️</div><h2>Cloud Cinema</h2><p class="room-sub">The coziest little screening room.</p><p class="room-text">Pick tonight's feature and settle into your cloud-soft seat.</p><div class="choice-row"><button class="choice-btn" data-film="A soft-hearted romance">Romance</button><button class="choice-btn" data-film="A whimsical fantasy">Fantasy</button><button class="choice-btn" data-film="A silly comedy">Comedy</button><button class="choice-btn" data-film="A mysterious adventure">Mystery</button></div><div class="cinema-screen hidden" id="cinemaScreen"><div class="screen-stars">✦ ✧ ✦</div><p id="filmTitle">Now showing</p><small>please enjoy the show ♡</small></div>`,
+ toyshop:`<div class="room-emoji">🧸</div><h2>The Little Toy Shop</h2><p class="room-sub">A tiny shop full of lovely things.</p><p class="room-text">Every shelf has a little treasure. Pick a gift to unwrap and see what surprise is waiting inside.</p><div class="choice-row"><button class="choice-btn" data-gift="a sleepy bunny plushie 🐰">Bunny plushie</button><button class="choice-btn" data-gift="a tiny star pillow ⭐">Star pillow</button><button class="choice-btn" data-gift="a pocket-sized teddy bear 🧸">Tiny teddy</button><button class="choice-btn" data-gift="a little music box 🎁">Music box</button></div><div class="result-box hidden" id="toyResult"></div>`,
+ melody:`<div class="room-emoji">🎶</div><h2>The Melody Garden</h2><p class="room-sub">A garden that sings when you visit.</p><p class="room-text">Tap the little music notes to wake up the garden. Find all four notes to unlock a tiny melody.</p><div class="choice-row melody-notes"><button class="choice-btn" data-note="C">♪</button><button class="choice-btn" data-note="E">♫</button><button class="choice-btn" data-note="G">♬</button><button class="choice-btn" data-note="C2">♩</button></div><div class="melody-stage hidden" id="melodyStage"><div class="screen-stars">✦ ♫ ✧</div><p>Your little melody is complete!</p><small>some things are better when we make them together ♡</small></div>`,
  play:`<div class="room-emoji">🎠</div><h2>The Playground</h2><p class="room-sub">Catch the falling stars!</p><p class="room-text">Tap as many stars as you can before the little timer runs out. Ready?</p><button class="primary-btn" id="startGame">Start the game ✦</button><p id="gameStatus" class="room-sub">Catch 8 stars to win a bonus!</p><div class="game-field hidden" id="gameField"></div>`,
  observatory:`<div class="room-emoji">🔭</div><h2>Wish Observatory</h2><p class="room-sub">A quiet place beneath a thousand stars.</p><p class="room-text">Think of a wish, then tap the falling star to send it into the universe.</p><div class="game-field star-field" id="wishField"><button class="game-star" id="wishStar" style="left:46%;top:42%">✦</button></div><div class="result-box hidden" id="wishResult"></div>`,
  letters:`<div class="room-emoji">💌</div><h2>The Letter House</h2><p class="room-sub">A little note, folded just for you.</p><p class="room-text">Someone left a letter in the mailbox. It has your name on it.</p><button class="reveal-btn" id="openLetter">Open your letter ♡</button><div class="letter hidden" id="letterText">Hello, pretty girl,<br><br>I made this tiny town because I wanted to leave a little something lovely in your day. I hope you find a corner here that makes you smile, a flower that feels like yours, or a small moment that you want to keep.<br><br>May the world be gentle with you, may your days hold lovely surprises, and may you never run out of reasons to smile.<span class="letter-sign">with a little affection, ♡</span></div>`,
@@ -33,8 +33,8 @@ document.querySelectorAll(".place[data-room]").forEach(btn=>btn.addEventListener
 }));
 function bindRoomActions(){
  document.querySelectorAll("[data-bloom]").forEach(b=>b.addEventListener("click",()=>{if(b.classList.contains("bloomed"))return;b.textContent=b.dataset.bloom;b.classList.add("bloomed");$("#gardenResult").textContent="A little bloom for a lovely girl. "+document.querySelectorAll(".flower-pot .bloomed").length+"/4 flowers have blossomed.";if(document.querySelectorAll(".flower-pot .bloomed").length===4)addStars(2);}));
- document.querySelectorAll("[data-treat]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-treat]").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");const r=$("#cafeResult");r.textContent="Freshly made: "+b.dataset.treat+". A little treat, just for you. ♡";r.classList.remove("hidden");}));
- document.querySelectorAll("[data-film]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-film]").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");$("#filmTitle").textContent="Now showing: "+b.dataset.film;$("#cinemaScreen").classList.remove("hidden");}));
+ document.querySelectorAll("[data-gift]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-gift]").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");const r=$("#toyResult");r.textContent="You unwrapped "+b.dataset.gift+". A tiny present, picked just for you. ♡";r.classList.remove("hidden");}));
+ const notes=[...document.querySelectorAll("[data-note]")];let foundNotes=new Set();notes.forEach(b=>b.addEventListener("click",()=>{if(foundNotes.has(b.dataset.note))return;foundNotes.add(b.dataset.note);b.classList.add("selected");if(foundNotes.size===4){$("#melodyStage").classList.remove("hidden");addStars(2);}}));
  const start=$("#startGame");if(start)start.addEventListener("click",startStarGame);
  const wish=$("#wishStar");if(wish)wish.addEventListener("click",()=>{$("#wishResult").textContent="Your wish is on its way. May the universe be a little extra kind to you. ✨";$("#wishResult").classList.remove("hidden");wish.textContent="♡";wish.disabled=true;addStars(1);});
  const letter=$("#openLetter");if(letter)letter.addEventListener("click",()=>{$("#letterText").classList.remove("hidden");letter.textContent="A little note for you ♡";});
@@ -46,11 +46,15 @@ function startStarGame(){
  spawn();const spawner=setInterval(spawn,650);const clock=setInterval(()=>{time--;status.textContent="Stars caught: "+caught+" · "+time+" seconds";if(time<=0){clearInterval(clock);clearInterval(spawner);field.innerHTML="";status.textContent=caught>=8?"You won!":"Lovely try! You caught "+caught+" stars. Try again?";start.disabled=false;}},1000);
 }
 $("#butterflySecret").addEventListener("click",()=>{toast("The butterfly says: you make this little town brighter. ♡");addStars(1);$("#butterflySecret").classList.add("hidden");});
-let musicTimer=null;
-$("#musicToggle").addEventListener("click",()=>{
- musicOn=!musicOn;const label=$("#musicToggle span");
- if(musicOn){try{audioCtx=new(window.AudioContext||window.webkitAudioContext)();const notes=[261.63,329.63,392,329.63];let i=0;const play=()=>{if(!musicOn||!audioCtx)return;const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type="sine";o.frequency.value=notes[i++%notes.length];g.gain.setValueAtTime(.0001,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.025,audioCtx.currentTime+.08);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.8);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.85);musicTimer=setTimeout(play,1050);};play();}catch(e){musicOn=false;}}
- else{clearTimeout(musicTimer);if(audioCtx){audioCtx.close();audioCtx=null;}}
- label.textContent=musicOn?"music on":"music off";
+const bgMusic=$("#bgMusic");
+$("#musicToggle").addEventListener("click",async()=>{
+ const label=$("#musicToggle span");
+ if(!bgMusic)return;
+ if(!musicOn){
+   try{await bgMusic.play();musicOn=true;label.textContent="music on";$("#musicToggle").setAttribute("aria-label","Pause background music");}
+   catch(e){toast("Add the soundtrack file to the assets folder first ♡");}
+ }else{
+   bgMusic.pause();musicOn=false;label.textContent="music off";$("#musicToggle").setAttribute("aria-label","Play background music");
+ }
 });
-updateProgress();
+bgMusic?.addEventListener("ended",()=>{musicOn=false;$("#musicToggle span").textContent="music off";});
