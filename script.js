@@ -1,0 +1,37 @@
+const $ = (s) => document.querySelector(s);
+const welcome = $("#welcome"), town = $("#town"), room = $("#room");
+const roomContent = $("#roomContent");
+function showScreen(target){[welcome,town,room].forEach(x=>x.classList.add("hidden"));target.classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});}
+$("#enterTown").addEventListener("click",()=>showScreen(town));
+$("#backWelcome").addEventListener("click",()=>showScreen(welcome));
+$("#backTown").addEventListener("click",()=>showScreen(town));
+
+const templates = {
+ garden: `<div class="room-emoji">🌷</div><h2>Flower Street</h2><p class="room-sub">A little garden, just for you.</p><p class="room-text">Pick a flower. Each one is carrying a tiny thought, carefully tucked between its petals.</p><div class="note-grid"><button class="note-flower" data-note="You make ordinary little moments feel a bit more lovely."><span>🌸</span>pink tulip</button><button class="note-flower" data-note="I hope something makes you smile today. And if not, here's a little one from me."><span>🌼</span>sunny daisy</button><button class="note-flower" data-note="You have a way of making a place feel warmer just by being in it."><span>🪻</span>lavender</button><button class="note-flower" data-note="A small reminder: you are lovely, exactly as you are."><span>🌹</span>little rose</button></div><div class="result-box hidden" id="gardenResult"></div>`,
+ cafe: `<div class="room-emoji">🍰</div><h2>The Little Café</h2><p class="room-sub">A table for a pretty girl.</p><p class="room-text">Welcome in. The menu is tiny, the chairs are comfy, and everything is made with a little extra sweetness. What would you like?</p><div class="choice-row"><button class="choice-btn" data-cafe="Strawberry shortcake 🍓">Strawberry cake</button><button class="choice-btn" data-cafe="Vanilla macarons 🤍">Vanilla macarons</button><button class="choice-btn" data-cafe="A warm cinnamon roll 🍥">Cinnamon roll</button><button class="choice-btn" data-cafe="Peach tart 🍑">Peach tart</button></div><div class="result-box hidden" id="cafeResult"></div>`,
+ cinema: `<div class="room-emoji">🎞️</div><h2>Cloud Cinema</h2><p class="room-sub">The coziest little screening room.</p><p class="room-text">The lights are low, the clouds are fluffy, and there's a blanket with your name on it. Pick the kind of movie night you'd like.</p><div class="choice-row"><button class="choice-btn" data-movie="A soft-hearted romance">Soft romance</button><button class="choice-btn" data-movie="A whimsical little fantasy">Fantasy</button><button class="choice-btn" data-movie="A silly comedy with lots of giggles">Comedy</button><button class="choice-btn" data-movie="A mysterious story with plot twists">Mystery</button></div><div class="result-box hidden" id="movieResult"></div>`,
+ play: `<div class="room-emoji">🎠</div><h2>The Playground</h2><p class="room-sub">A tiny game, just because.</p><p class="room-text">A little pocket of sunshine for your day. Tap the button and see what the town has to say.</p><button class="primary-btn" id="complimentBtn">Give me a little compliment ♡</button><div class="result-box hidden" id="complimentResult"></div>`,
+ observatory: `<div class="room-emoji">🔭</div><h2>Wish Observatory</h2><p class="room-sub">A quiet place beneath a thousand stars.</p><p class="room-text">Close your eyes for a second and make a little wish. It can be big, tiny, silly, or secret. When you're ready, catch a star.</p><button class="primary-btn" id="wishBtn">Catch a falling star ✦</button><div class="result-box hidden" id="wishResult"></div>`,
+ letters: `<div class="room-emoji">💌</div><h2>The Letter House</h2><p class="room-sub">A little note, folded just for you.</p><p class="room-text">There's a letter waiting inside. No need to open it carefully — it's only made of words and a little affection.</p><button class="reveal-btn" id="openLetter">Open your letter ♡</button><div class="letter hidden" id="letterText">Hello, pretty girl,<br><br>I made this tiny town because I wanted to leave a little something lovely in your day. I hope you find a corner here that makes you smile, a flower that feels like yours, or a small moment that you want to keep.<br><br>May the world be gentle with you, may your days hold lovely surprises, and may you never run out of reasons to smile.<br><span class="letter-sign">with a little affection, ♡</span></div>`
+};
+document.querySelectorAll(".place").forEach(btn=>btn.addEventListener("click",()=>{
+ const key=btn.dataset.room; roomContent.innerHTML=templates[key]; showScreen(room); bindRoomActions();
+}));
+function bindRoomActions(){
+ document.querySelectorAll("[data-note]").forEach(b=>b.addEventListener("click",()=>{const r=$("#gardenResult");r.textContent=b.dataset.note;r.classList.remove("hidden");}));
+ document.querySelectorAll("[data-cafe]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-cafe]").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");const r=$("#cafeResult");r.textContent=`One ${b.dataset.cafe} coming right up! Please enjoy your little treat, pretty girl. ♡`;r.classList.remove("hidden");}));
+ document.querySelectorAll("[data-movie]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-movie]").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");const r=$("#movieResult");r.textContent=`Tonight's feature: ${b.dataset.movie}. Your imaginary popcorn is on the house. ♡`;r.classList.remove("hidden");}));
+ const cb=$("#complimentBtn");if(cb)cb.addEventListener("click",()=>{const lines=["You are a lovely little plot twist.","If sunshine could be a person, it might look a little like you.","You deserve soft mornings and good things.","Someone out there is probably smiling just thinking of you. (It might be me.)","You make pretty look effortless."];const r=$("#complimentResult");r.textContent=lines[Math.floor(Math.random()*lines.length)];r.classList.remove("hidden");});
+ const wb=$("#wishBtn");if(wb)wb.addEventListener("click",()=>{const r=$("#wishResult");r.textContent="A little star is on its way to keep your wish company. May something wonderful find you. ✨";r.classList.remove("hidden");});
+ const lb=$("#openLetter");if(lb)lb.addEventListener("click",()=>{$("#letterText").classList.remove("hidden");lb.textContent="A little note for you ♡";});
+}
+let musicOn=false, audioCtx=null, oscillators=[];
+$("#musicToggle").addEventListener("click",()=>{
+ musicOn=!musicOn;const label=$("#musicToggle span");
+ if(musicOn){
+  try{audioCtx=new (window.AudioContext||window.webkitAudioContext)();const notes=[261.63,329.63,392,329.63];let i=0;
+   const play=()=>{if(!musicOn||!audioCtx)return;const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type="sine";osc.frequency.value=notes[i++%notes.length];gain.gain.setValueAtTime(.0001,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.035,audioCtx.currentTime+.08);gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.8);osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+.85);setTimeout(play,900);};play();
+  }catch(e){musicOn=false;}
+ }else if(audioCtx){audioCtx.close();audioCtx=null;}
+ label.textContent=musicOn?"music on":"music off";
+});
