@@ -86,3 +86,19 @@ body{transition:background 1s ease}
 .secret-reward{padding:25px;margin:20px auto;max-width:430px;border:1px dashed #d7b2ca;border-radius:20px;background:#fff5fa;font:italic 17px/1.8 'Playfair Display',serif}
 @media(max-width:650px){.header-actions{gap:5px}.progress-wrap{gap:8px}.progress-track{width:72px}.butterfly-secret{right:8px;top:51%}.place-secret{grid-column:1/-1;grid-row:4;width:150px}.town-map:has(.place-secret:not(.hidden)){grid-template-rows:repeat(3,minmax(130px,1fr)) auto auto}.map-footer{grid-row:5}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+
+
+/* The Playground — carousel game polish */
+.game-score{display:flex;justify-content:center;gap:12px;margin:8px auto 18px}
+.game-score span{padding:9px 17px;border-radius:22px;background:#fff2f8;border:1px solid #f0dce9;color:#a27698;font-size:13px}
+.game-score b{color:#795d79}
+.game-status{margin:15px 0 8px!important}
+.playground-field{height:270px;background:linear-gradient(180deg,#dcdcf4 0%,#f8e4f0 65%,#d9e8d5 100%);box-shadow:inset 0 -18px 35px #c5d9c4aa}
+.playground-cloud{position:absolute;top:24px;left:9%;font-size:48px;color:#ffffffb8;animation:playCloud 8s ease-in-out infinite alternate;pointer-events:none}
+.playground-cloud.cloud-two{top:65px;left:auto;right:12%;font-size:34px;animation-delay:-4s}
+@keyframes playCloud{to{transform:translateX(38px)}}
+.playground-field .game-star{z-index:2;color:#fff8c9;text-shadow:0 2px 12px #d7a8c9;font-size:31px;filter:drop-shadow(0 3px 4px #a88ba566);transition:transform .12s,opacity .12s}
+.playground-field .game-star:active{transform:scale(1.5)}
+.playground-field .caught-star{opacity:0;transform:scale(1.8);color:#d88eae}
+.playground-emoji{animation:carouselBob 2.5s ease-in-out infinite}
+@keyframes carouselBob{50%{transform:translateY(-7px) rotate(5deg)}}
