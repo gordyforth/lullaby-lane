@@ -52,3 +52,37 @@
   .town-map{padding-left:18px;padding-right:18px;gap:12px 8px}
   .place{width:min(100%,180px)}
 }
+
+/* Living storybook details */
+body{transition:background 1s ease}
+.floating-butterflies{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.floating-butterflies span{position:absolute;left:-8%;top:24%;font-size:20px;opacity:.55;animation:drift 22s linear infinite}
+.floating-butterflies span:nth-child(2){top:62%;font-size:15px;animation-duration:29s;animation-delay:-8s}
+.floating-butterflies span:nth-child(3){top:43%;font-size:18px;animation-duration:25s;animation-delay:-15s}
+.floating-butterflies span:nth-child(4){top:80%;font-size:13px;animation-duration:32s;animation-delay:-5s}
+@keyframes drift{0%{transform:translateX(-5vw) translateY(0) rotate(-12deg)}50%{transform:translateX(55vw) translateY(-35px) rotate(15deg)}100%{transform:translateX(115vw) translateY(10px) rotate(-10deg)}}
+.welcome-art .cloud,.map-cloud{animation:cloudFloat 7s ease-in-out infinite alternate}.cloud-b,.c2{animation-delay:-3s}
+@keyframes cloudFloat{to{translate:18px 0}}
+.sun{animation:sunGlow 4s ease-in-out infinite alternate}@keyframes sunGlow{to{box-shadow:0 0 55px #fff0c9;transform:scale(1.06)}}
+.flower{animation:flowerSway 3s ease-in-out infinite alternate;transform-origin:bottom}@keyframes flowerSway{to{rotate:12deg}}
+.header-actions{display:flex;gap:8px}.progress-wrap{display:flex;align-items:center;justify-content:center;gap:12px;margin:16px auto 0;max-width:390px;color:#a58da4;font-size:11px}
+.progress-track{width:105px;height:6px;background:#ffffffb5;border-radius:9px;overflow:hidden}.progress-track i{display:block;width:0;height:100%;background:linear-gradient(90deg,#d996b5,#b8a4d8);border-radius:9px;transition:width .5s}
+.visited-mark{display:none;position:absolute;right:10px;top:8px;font-style:normal;font-size:11px;color:#8ab69a;background:#eff9ef;border-radius:50%;width:19px;height:19px;line-height:19px}.place.visited .visited-mark{display:block}.place.visited{border-color:#cde6d3}
+.place-secret{grid-column:2;grid-row:3;min-height:90px;background:linear-gradient(135deg,#fff8e7,#f4e5f4);animation:secretGlow 2s ease-in-out infinite alternate}
+@keyframes secretGlow{to{box-shadow:0 0 28px #eac8df;transform:translateY(-3px)}}
+.butterfly-secret{position:absolute;z-index:4;right:18px;top:48%;font-size:26px;background:transparent;animation:butterflyBob 2.2s ease-in-out infinite}
+@keyframes butterflyBob{50%{transform:translateY(-13px) rotate(12deg)}}
+.map-hint{text-align:center;color:#a78ca2;font:italic 12px 'Playfair Display',serif;margin:12px 0 0}
+.night-mode{background:linear-gradient(135deg,#292b49,#45415f 55%,#65506b)!important;color:#f9eaf6}
+.night-mode .town-map{background:linear-gradient(#383b60 0%,#65536f 55%,#53635d 100%);border-color:#ffffff25}
+.night-mode .town-intro span,.night-mode .map-footer,.night-mode .map-hint{color:#f1dcec}
+.night-mode .map-sun{opacity:0}.map-moon{display:none;position:absolute;right:15%;top:42px;font-size:62px;color:#fff0c9;text-shadow:0 0 25px #fff0c9}.night-mode .map-moon{display:block}
+.night-mode .map-cloud{background:#c9c6dfaa}.night-mode .place{background:#fffaf0e8}.night-mode .path{background:#8d7892;border-color:#ad91a9}.night-mode .town-header h2{color:#f9eaf6}
+.room-card{animation:roomAppear .45s cubic-bezier(.2,.8,.2,1) both}@keyframes roomAppear{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+.flower-pot{display:flex;justify-content:center;align-items:end;gap:16px;height:145px;margin:18px auto}.flower-pot button{font-size:43px;background:transparent;transition:.3s;filter:grayscale(.65);transform-origin:bottom}.flower-pot button.bloomed{filter:none;transform:translateY(-9px) scale(1.18)}
+.game-field{position:relative;max-width:440px;height:230px;margin:20px auto;border-radius:22px;overflow:hidden;background:linear-gradient(#e5e2f5,#fbe7ef 65%,#d9e8d4);border:1px solid #fff}
+.game-star{position:absolute;font-size:26px;background:transparent;animation:twinkle 1s ease-in-out infinite alternate}@keyframes twinkle{to{transform:scale(1.25) rotate(18deg)}}
+.cinema-screen{max-width:440px;margin:18px auto;padding:35px 15px;border-radius:20px;background:linear-gradient(145deg,#38314f,#6d5679);color:#fff2f8;box-shadow:inset 0 0 35px #211d38}.cinema-screen .screen-stars{font-size:28px;letter-spacing:8px;animation:twinkle 2s infinite alternate}
+.secret-reward{padding:25px;margin:20px auto;max-width:430px;border:1px dashed #d7b2ca;border-radius:20px;background:#fff5fa;font:italic 17px/1.8 'Playfair Display',serif}
+@media(max-width:650px){.header-actions{gap:5px}.progress-wrap{gap:8px}.progress-track{width:72px}.butterfly-secret{right:8px;top:51%}.place-secret{grid-column:1/-1;grid-row:4;width:150px}.town-map:has(.place-secret:not(.hidden)){grid-template-rows:repeat(3,minmax(130px,1fr)) auto auto}.map-footer{grid-row:5}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
