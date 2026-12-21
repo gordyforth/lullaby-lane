@@ -1,0 +1,1 @@
+Place the licensed background soundtrack in this folder and name it background.mp3. The website player expects the file at assets/background.mp3. Only upload audio you own or have permission to publish.
