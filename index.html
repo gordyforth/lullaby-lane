@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f9e8f1">
+  <title>Lullaby Lane — A little town filled with lovely things</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main id="app">
+    <section id="welcome" class="screen welcome-screen">
+      <div class="welcome-card">
+        <div class="tiny-stars">✦　·　✧　·　✦</div>
+        <p class="eyebrow">A SMALL PLACE, WITH A LITTLE MAGIC</p>
+        <h1>Lullaby <em>Lane</em></h1>
+        <p class="tagline">A little town filled with lovely things.</p>
+        <div class="welcome-art" aria-hidden="true">
+          <span class="cloud cloud-a"></span><span class="cloud cloud-b"></span>
+          <span class="sun"></span><span class="hill hill-back"></span><span class="hill hill-front"></span>
+          <span class="house"><i></i><b></b><small></small></span>
+          <span class="flower f-one">✿</span><span class="flower f-two">✿</span><span class="flower f-three">✿</span>
+        </div>
+        <p class="intro-copy">Somewhere between the clouds and the flowers, there's a little town waiting to be explored.</p>
+        <button class="primary-btn" id="enterTown">Come on in, pretty girl <span>♡</span></button>
+        <p class="small-note">take your time. there's no rush here.</p>
+      </div>
+    </section>
+
+    <section id="town" class="screen town-screen hidden">
+      <header class="town-header">
+        <div><p class="eyebrow">WELCOME TO</p><h2>Lullaby Lane <span>✦</span></h2></div>
+        <button class="music-btn" id="musicToggle" aria-label="Toggle music">♫ <span>music off</span></button>
+      </header>
+      <div class="town-intro"><p>Take a little stroll, pretty girl.</p><span>Every corner has something lovely.</span></div>
+      <div class="town-map">
+        <div class="map-sky"><span class="map-cloud c1"></span><span class="map-cloud c2"></span><span class="map-sun"></span></div>
+        <div class="path path-one"></div><div class="path path-two"></div>
+        <button class="place place-flower" data-room="garden"><span class="place-icon">🌷</span><b>Flower Street</b><small>a garden of little notes</small></button>
+        <button class="place place-cafe" data-room="cafe"><span class="place-icon">🍰</span><b>The Little Café</b><small>something sweet, perhaps?</small></button>
+        <button class="place place-cinema" data-room="cinema"><span class="place-icon">🎞️</span><b>Cloud Cinema</b><small>your tiny movie corner</small></button>
+        <button class="place place-play" data-room="play"><span class="place-icon">🎠</span><b>The Playground</b><small>a little something to do</small></button>
+        <button class="place place-stars" data-room="observatory"><span class="place-icon">🔭</span><b>Wish Observatory</b><small>make a tiny wish</small></button>
+        <button class="place place-letter" data-room="letters"><span class="place-icon">💌</span><b>The Letter House</b><small>something written for you</small></button>
+        <div class="map-footer">✿ little walks, lovely thoughts, and all the time in the world ✿</div>
+      </div>
+      <button class="back-link" id="backWelcome">← back to the beginning</button>
+    </section>
+
+    <section id="room" class="screen room-screen hidden">
+      <button class="back-link room-back" id="backTown">← back to town</button>
+      <div class="room-card" id="roomContent"></div>
+    </section>
+  </main>
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
