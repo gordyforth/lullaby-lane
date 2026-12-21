@@ -102,3 +102,77 @@ body{transition:background 1s ease}
 .playground-field .caught-star{opacity:0;transform:scale(1.8);color:#d88eae}
 .playground-emoji{animation:carouselBob 2.5s ease-in-out infinite}
 @keyframes carouselBob{50%{transform:translateY(-7px) rotate(5deg)}}
+
+
+/* ===== GOTHIC OBSESSION THEME: velvet, candlelight & old secrets ===== */
+:root{--ink:#ead9d5;--muted:#b99b9d;--pink:#5d172b;--rose:#a52b45;--lav:#321b2a;--cream:#160f15;--white:#24151f}
+html,body{background:#100b10;color:#ead9d5}
+body{background:radial-gradient(ellipse at 50% -10%,#552033 0%,#21131d 43%,#0c090d 100%);font-family:'DM Sans',sans-serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E")}
+.ambient-one{background:#8d1837;opacity:.22}.ambient-two{background:#4b1d3d;opacity:.22}
+.floating-butterflies span{filter:grayscale(1) sepia(1) hue-rotate(290deg);opacity:.42}
+.welcome-card,.room-card{background:linear-gradient(145deg,#281721ed,#160f16f5);border:1px solid #794052;box-shadow:0 25px 90px #0009, inset 0 0 45px #7c263018}
+.welcome-card{position:relative}
+.welcome-card:before,.room-card:before{content:"";position:absolute;inset:10px;border:1px solid #6d3a4a55;border-radius:25px;pointer-events:none}
+.eyebrow{color:#c17b8e;letter-spacing:4px}
+.welcome-card h1,.town-header h2,.room-card h2{font-family:'Playfair Display',serif;color:#f0d9d6}
+.welcome-card h1 em{color:#c45b72}
+.tagline,.small-note{color:#c29aa4}
+.welcome-art{background:radial-gradient(circle at 72% 28%,#f1c7a0 0 5%,transparent 6%),linear-gradient(160deg,#271724,#5b2639 60%,#1b1119);border:1px solid #814357;filter:saturate(.7)}
+.welcome-art .sun{background:#dcae91;box-shadow:0 0 35px #dcae9188}
+.welcome-art .hill-back{background:#442337}.welcome-art .hill-front{background:#29362e}
+.welcome-art .house{background:#33202a;box-shadow:0 5px 0 #6e3c4b}
+.welcome-art .house:before{border-bottom-color:#783047}.welcome-art .house i{background:#754153}
+.welcome-art .house b,.welcome-art .house small{background:#d6a78e;border-color:#563040}
+.welcome-art .flower{color:#a83e55;text-shadow:0 0 12px #bd536a}
+.intro-copy{color:#c1a7ab}
+.primary-btn{background:linear-gradient(110deg,#8d263e,#501d35);border:1px solid #b15a70;color:#fff0eb;box-shadow:0 8px 25px #080508aa}
+.primary-btn:hover{box-shadow:0 12px 30px #9c2e4c55}
+.town-screen{color:#ead9d5}
+.town-header h2 span{color:#c36b7d}
+.town-intro p{color:#f0d9d6}
+.town-intro span,.progress-wrap{color:#bd9da5}
+.progress-track{background:#4a303b}.progress-track i{background:linear-gradient(90deg,#8f2944,#d18a88)}
+.music-btn{background:#24151f;border-color:#754052;color:#e1c1c4}
+.town-map{background:linear-gradient(160deg,#241722 0%,#4a2434 48%,#202b25 100%);border-color:#704052;box-shadow:0 22px 70px #0008,inset 0 0 70px #08050888}
+.map-sky{background:linear-gradient(#241521aa,transparent)}
+.map-sun{background:#d9a58b;box-shadow:0 0 35px #d9a58b88}
+.map-cloud{background:#d7bdc2aa}
+.path{background:#6a3c49;border-color:#96616b;opacity:.52}
+.place{background:linear-gradient(145deg,#39202d,#21151f);border:1px solid #855064;color:#f0d9d6;box-shadow:0 10px 28px #08050888,inset 0 0 22px #9b3a5012}
+.place b{font-family:'Playfair Display',serif;color:#f1dadd}
+.place small{color:#c49ba7}
+.place:hover{box-shadow:0 15px 34px #b33d5550;border-color:#c17483}
+.place.visited{border-color:#bd7883;background:linear-gradient(145deg,#512637,#281923)}
+.visited-mark{background:#512b39;color:#f4c6c8}
+.map-footer,.map-hint{color:#c9a6ad}
+.butterfly-secret{filter:sepia(.7) hue-rotate(290deg)}
+.back-link{color:#d09aa6}
+.room-card{position:relative;color:#ead9d5}
+.room-emoji{filter:sepia(.3) saturate(.75);text-shadow:0 0 20px #b13c5755}
+.room-sub{color:#c79ba7}
+.room-text{color:#d2b9bd}
+.choice-btn,.note-flower{background:#351d2a;border:1px solid #784355;color:#e8cbd0}
+.choice-btn:hover,.choice-btn.selected{background:#762b43;color:#fff0ed;border-color:#c16d80}
+.result-box,.letter,.secret-reward{background:#2b1924;border:1px solid #704052;color:#ead2d4;box-shadow:inset 0 0 30px #09060966}
+.letter{background:#e8d8cb;color:#4d2935;border-color:#a8797d}
+.letter-sign{color:#8f3c52}
+.reveal-btn{background:#713047;color:#fff0ed;border:1px solid #a85a6d}
+.flower-pot button{filter:grayscale(.45) sepia(.4);text-shadow:0 0 14px #c95b6c}
+.flower-pot button.bloomed{filter:sepia(.2) saturate(1.2)}
+.game-field,.playground-field{background:linear-gradient(#25182c,#592b40 65%,#27352c);border:1px solid #855064}
+.game-star{color:#f1c9a2;text-shadow:0 0 15px #f0b68b}
+.game-score span{background:#351d2a;border:1px solid #784355;color:#e8cbd0}
+.game-score b{color:#fff0ed}
+.melody-stage{background:linear-gradient(145deg,#180f19,#5b2339);border:1px solid #8b4a5b}
+.toast{background:#4b2032;border:1px solid #a35b6e;color:#fff0ed;box-shadow:0 8px 30px #0008}
+.night-mode{background:radial-gradient(ellipse at 50% -10%,#552033 0%,#21131d 43%,#0c090d 100%)!important}
+.night-mode .town-map{background:linear-gradient(#1c1424,#492438 55%,#202b25);border-color:#704052}
+.night-mode .town-header h2{color:#f9eaf6}
+.night-mode .town-intro span,.night-mode .map-footer,.night-mode .map-hint{color:#d5b7c0}
+.night-mode .place{background:linear-gradient(145deg,#39202d,#21151f)}
+.night-mode .map-cloud{background:#bca1b4aa}
+.night-mode .path{background:#6a3c49;border-color:#96616b}
+.night-mode .map-moon{color:#e8c4b4;text-shadow:0 0 25px #e8c4b4}
+.place-secret{background:linear-gradient(135deg,#5c263c,#251621);border-color:#bd7883}
+@media(max-width:650px){.welcome-card{padding:34px 20px 28px}.room-card{padding:34px 19px}.town-map{border-color:#704052}}
