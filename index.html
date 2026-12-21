@@ -21,14 +21,14 @@
 </div></section>
 <section id="town" class="screen town-screen hidden">
 <header class="town-header"><div><p class="eyebrow">WELCOME TO</p><h2>Lullaby Lane <span>✦</span></h2></div>
-<div class="header-actions"><button class="music-btn" id="dayToggle">☾ <span>night mode</span></button><button class="music-btn" id="musicToggle">♫ <span>music off</span></button></div></header>
+<div class="header-actions"><button class="music-btn" id="dayToggle">☾ <span>night mode</span></button><button class="music-btn" id="musicToggle" aria-label="Play background music">♫ <span>music off</span></button></div></header>
 <div class="town-intro"><p>Take a little stroll, pretty girl.</p><span>Every corner has something lovely.</span><div class="progress-wrap"><span id="progressText">0 of 6 places explored</span><div class="progress-track"><i id="progressBar"></i></div><span id="starCount">✦ 0</span></div></div>
 <div class="town-map" id="townMap">
 <div class="map-sky"><span class="map-cloud c1"></span><span class="map-cloud c2"></span><span class="map-sun"></span><span class="map-moon">☾</span></div>
 <div class="path path-one"></div><div class="path path-two"></div>
 <button class="place place-flower" data-room="garden"><span class="place-icon">🌷</span><b>Flower Street</b><small>a garden of little notes</small><i class="visited-mark">✓</i></button>
-<button class="place place-cinema" data-room="cinema"><span class="place-icon">🎞️</span><b>Cloud Cinema</b><small>your tiny movie corner</small><i class="visited-mark">✓</i></button>
-<button class="place place-cafe" data-room="cafe"><span class="place-icon">🍰</span><b>The Little Café</b><small>something sweet, perhaps?</small><i class="visited-mark">✓</i></button>
+<button class="place place-melody" data-room="melody"><span class="place-icon">🎶</span><b>The Melody Garden</b><small>little sounds, lovely things</small><i class="visited-mark">✓</i></button>
+<button class="place place-toyshop" data-room="toyshop"><span class="place-icon">🧸</span><b>The Little Toy Shop</b><small>a shelf full of tiny joys</small><i class="visited-mark">✓</i></button>
 <button class="place place-play" data-room="play"><span class="place-icon">🎠</span><b>The Playground</b><small>a little something to do</small><i class="visited-mark">✓</i></button>
 <button class="place place-letter" data-room="letters"><span class="place-icon">💌</span><b>The Letter House</b><small>something written for you</small><i class="visited-mark">✓</i></button>
 <button class="place place-stars" data-room="observatory"><span class="place-icon">🔭</span><b>Wish Observatory</b><small>make a tiny wish</small><i class="visited-mark">✓</i></button>
@@ -39,5 +39,5 @@
 <button class="back-link" id="backWelcome">← back to the beginning</button>
 </section>
 <section id="room" class="screen room-screen hidden"><button class="back-link room-back" id="backTown">← back to town</button><div class="room-card" id="roomContent"></div></section>
-</main><div class="toast" id="toast"></div><script src="script.js"></script>
+</main><audio id="bgMusic" src="assets/background.mp3" loop preload="none"></audio><div class="toast" id="toast"></div><script src="script.js"></script>
 </body></html>
